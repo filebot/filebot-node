@@ -189,7 +189,7 @@ Ext.define('FileBot.view.task.Task', {
                 forceSelection: false,
                 editable: true,
                 allowBlank: true,
-                minWidth: 320
+                minWidth: 340
             }, {
                 xtype: 'combobox',
                 name: 'lang',
@@ -202,7 +202,7 @@ Ext.define('FileBot.view.task.Task', {
                 },
                 emptyText: 'language',
                 editable: false,
-                minWidth: 320
+                minWidth: 340
             }]
         }, {
             title: 'Media Server',
@@ -248,7 +248,7 @@ Ext.define('FileBot.view.task.Task', {
                     type: 'conflict-actions'
                 },
                 editable: true,
-                minWidth: 320
+                minWidth: 340
             }, {
                 xtype: 'combobox',
                 name: 'archives',
@@ -261,7 +261,7 @@ Ext.define('FileBot.view.task.Task', {
                     type: 'archive-options'
                 },
                 editable: false,
-                minWidth: 320
+                minWidth: 340
             }, {
                 xtype: 'checkboxfield',
                 name: 'music',
