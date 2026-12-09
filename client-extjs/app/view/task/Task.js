@@ -551,7 +551,8 @@ Ext.define('FileBot.view.task.Task', {
                 store: {
                     type: 'script-sources'
                 },
-                editable: false
+                editable: false,
+                minWidth: 340
             }, {
                 xtype: 'combobox',
                 name: 'log',
@@ -562,7 +563,8 @@ Ext.define('FileBot.view.task.Task', {
                 store: {
                     type: 'log-levels'
                 },
-                editable: false
+                editable: false,
+                minWidth: 340
             }, {
                 xtype: 'checkboxfield',
                 name: 'probe',
