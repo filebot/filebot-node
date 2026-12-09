@@ -605,7 +605,7 @@ Ext.define('FileBot.view.task.Task', {
                     { text: 'OpenSubtitles', handler: 'onConfigure', iconCls: 'configure-item' }
                 ]
             }),
-            width: 80,
+            minWidth: 80,
             style: 'left: 6em !important' // align this button to the left
         }, {
             xtype: 'splitbutton',
@@ -623,7 +623,7 @@ Ext.define('FileBot.view.task.Task', {
                     {text: 'Revert', handler: 'onRevert', iconCls: 'revert-item' },
                 ]
             }),
-            width: 110,
+            minWidth: 110,
             style:'margin-right: 3em'
         }]
     }, {

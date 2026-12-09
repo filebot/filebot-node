@@ -49,6 +49,10 @@
 				<include name="**/*.png" />
 				<include name="**/*.gif" />
 				<include name="**/*.svg" />
+				<include name="**/*.woff" />
+				<include name="**/*.woff2" />
+				<include name="**/*.ttf" />
+				<include name="**/*.eot" />
 			</fileset>
 		</copy>
 
