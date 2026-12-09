@@ -44,7 +44,8 @@ Ext.define('FileBot.view.taskmanager.TaskManager', {
     }, {
         text: 'Status',
         dataIndex: 'status',
-        width: 100,
+        flex: 1,
+        minWidth: 100,
         align: 'left',
         renderer: function(val) {
             if (val == '')
