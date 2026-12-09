@@ -52,8 +52,6 @@ Ext.define('FileBot.view.task.Task', {
     items: [{
         region: 'center',
         xtype: 'form',
-        title: 'Organize Files',
-        headerPosition: 'left',
         bodyPadding: 20,
         collapsible: false,
 
