@@ -1,6 +1,3 @@
-@import url('https://fonts.googleapis.com/css?family=Source+Code+Pro');
-
-
 .ok-col {
 	background-image: url('images/ok.png');
 	background-size: contain;
@@ -156,4 +153,419 @@ span.crontab code {
  */
 .x-fieldset {
 	overflow: visible                           !important;
+}
+/* ==========================================================================================
+ * FileBot Node: DSM Light
+ *
+ * Made to sit inside Synology DSM 7, with Synology's published palette (design.synology.com):
+ * cold greys for surfaces and text, Synology Blue only for what is interactive or selected.
+ *
+ * ExtJS sizes and positions components in JavaScript, so these rules only change colours,
+ * borders, corners, shadows and fonts; extra decoration is drawn with box-shadows and absolutely
+ * positioned pseudo-elements. The few paddings below are on elements ExtJS measures itself.
+ * This file loads before the Triton theme, hence !important.
+ * ========================================================================================== */
+
+:root {
+	color-scheme: light;
+
+	--font: Inter, -apple-system, 'Segoe UI Variable Text', 'Segoe UI', Roboto, 'Noto Sans', system-ui, sans-serif;
+	--font-title: Inter, -apple-system, 'Segoe UI Variable Display', 'Segoe UI', Roboto, 'Noto Sans', system-ui, sans-serif;
+	--font-mono: 'Cascadia Mono', 'Cascadia Code', Consolas, ui-monospace, SFMono-Regular, Menlo, 'DejaVu Sans Mono', monospace;
+
+	--white: #ffffff;
+	--gray-0: #f7f8fa;
+	--gray-1: #f0f2f5;            /* page */
+	--gray-2: #dfe1e6;            /* soft lines */
+	--gray-3: #c7cbd1;            /* field borders, separators */
+	--gray-4: #a7aeb8;
+	--gray-5: #808791;
+	--gray-6: #5f6670;            /* tertiary text */
+	--gray-7: #474d57;            /* secondary text */
+	--gray-8: #333842;
+	--gray-10: #1a1c1f;           /* text */
+	--divider: #e8eaee;
+
+	--blue: #0067e6;              /* Synology Blue */
+	--blue-hover: #0050bf;
+	--blue-pressed: #003b99;
+	--blue-tint: #e6f5ff;         /* selection */
+	--blue-line: #c2e6ff;
+	--red: #f53c3c;
+
+	--console: #0c0c0c;
+	--console-text: #cccccc;
+
+	--radius: 4px;
+	--radius-card: 8px;
+	--section-header: 42px;       /* height of Triton's fieldset legend */
+	--ease: .12s ease;
+	--ease-out: cubic-bezier(0, 0, 0, 1);
+	--ease-move: cubic-bezier(.2, 0, 0, 1);
+}
+
+/* ---- page and text ----------------------------------------------------------------------- */
+:root, :root.x-viewport { background-color: var(--gray-1) !important; }
+body, .x-body, .x-viewport:not(:root), .x-border-layout-ct:not(:root) { background-color: transparent !important; }
+.x-body { color: var(--gray-10) !important; }
+::selection { background-color: var(--blue); color: var(--white); }
+* { scrollbar-width: thin; scrollbar-color: var(--gray-3) transparent; }
+
+.x-body, .x-btn-inner, .x-form-item-label, .x-form-text, .x-form-cb-label, .x-form-display-field,
+.x-column-header-text, .x-grid-cell-inner, .x-menu-item-text, .x-boundlist-item,
+.x-tip-body, .x-toolbar-text, .x-window-text {
+	font-family: var(--font) !important;
+	-webkit-font-smoothing: antialiased !important;
+}
+.x-title-text, .x-fieldset-header-text {
+	font-family: var(--font-title) !important;
+	font-weight: 600 !important;
+	-webkit-font-smoothing: antialiased !important;
+}
+.x-form-item-label-default, .x-form-text, .x-form-cb-label, .x-form-display-field, .x-grid-cell-inner,
+.x-menu-item-text, .x-boundlist-item, .x-window-text, .x-toolbar-text, .x-title-text {
+	color: var(--gray-10) !important;
+}
+.x-form-empty-field, .x-form-text::placeholder { color: var(--gray-6) !important; }
+.x-tool-img { background-color: transparent !important; }
+.x-panel-body-default { background-color: transparent !important; border-color: var(--white) !important; color: var(--gray-10) !important; }
+.x-panel-body-default[class*='-outer-border-'] { border-color: transparent !important; }
+
+/* ---- sections: white cards whose title is the header row; a collapsed section is just that row,
+   and the whole row toggles it ------------------------------------------------------------- */
+.x-fieldset.x-fieldset-default {
+	background-color: transparent !important;
+	border-color: transparent !important;
+	position: relative !important;            /* containing block for the card */
+	z-index: 0 !important;                    /* own stacking context: the card stays behind the rows */
+}
+.x-fieldset.x-fieldset-default:not(.x-fieldset-collapsed) { padding-top: 10px !important; }
+.x-fieldset.x-fieldset-default::before {     /* the card */
+	content: '' !important;
+	position: absolute !important;
+	inset: calc(-1 * var(--section-header)) 0 0 0 !important;   /* a fieldset's padding box starts below its legend */
+	z-index: -2 !important;                   /* below the header row's hover layer */
+	background-color: var(--white) !important;
+	border-radius: var(--radius-card) !important;
+	box-shadow: 0 0 0 1px var(--gray-2), 0 1px 2px rgba(26, 28, 31, .05) !important;
+	pointer-events: none !important;
+}
+.x-fieldset.x-fieldset-default:not(.x-fieldset-collapsed)::after {   /* line under the title */
+	content: '' !important;
+	position: absolute !important;
+	top: 0 !important;
+	left: 15px !important;
+	right: 15px !important;
+	height: 1px !important;
+	background-color: var(--divider) !important;
+	pointer-events: none !important;
+}
+.x-fieldset-header-default > .x-fieldset-header-text { color: var(--gray-10) !important; }
+.x-fieldset-header-default .x-tool-tool-el { color: var(--gray-7) !important; }
+.x-fieldset-header-default .x-tool-over .x-tool-tool-el { color: var(--gray-10) !important; }
+
+/* a chevron that turns as the section opens */
+.x-fieldset-header-tool-default > .x-tool-toggle { text-align: center !important; }
+.x-fieldset-header-tool-default > .x-tool-toggle:before {
+	content: '\f105' !important;
+	display: inline-block !important;
+	position: relative !important;
+	top: 2px !important;
+	transform: rotate(90deg) !important;
+	transition: transform .25s var(--ease-move) !important;
+}
+.x-fieldset-collapsed .x-fieldset-header-tool-default > .x-tool-toggle:before { transform: none !important; }
+
+/* the whole header row toggles the section: clicks on the title's pseudo-element go to the title.
+   For content of a legend, Chrome measures positions from the top of the fieldset */
+.x-fieldset-header > .x-fieldset-header-text-collapsible { position: static !important; }
+.x-fieldset-header-text-collapsible::after {
+	content: '' !important;
+	position: absolute !important;
+	top: 0 !important;
+	left: 0 !important;
+	right: 0 !important;
+	height: var(--section-header) !important;
+	z-index: -1 !important;
+	border-radius: var(--radius-card) var(--radius-card) 0 0 !important;
+	transition: background-color var(--ease) !important;
+}
+.x-fieldset-collapsed .x-fieldset-header-text-collapsible::after { height: auto !important; bottom: 0 !important; border-radius: var(--radius-card) !important; }
+.x-fieldset-header:hover > .x-fieldset-header-text-collapsible::after { background-color: var(--gray-0) !important; }
+
+/* ---- fields: a white box with a grey border; darker on hover, Synology Blue on focus ------------ */
+.x-form-trigger-wrap-default {
+	background-color: var(--white) !important;
+	border-color: var(--gray-3) !important;
+	border-radius: var(--radius) !important;
+	box-shadow: none !important;
+	overflow: hidden !important;
+	transition: background-color var(--ease), box-shadow var(--ease), border-color var(--ease) !important;
+}
+.x-form-trigger-wrap-default:not(.x-form-trigger-wrap-invalid):not(:has(textarea.logcatviewer)):hover { border-color: var(--gray-4) !important; }
+.x-form-trigger-wrap-focus:not(:has(textarea.logcatviewer)) {
+	border-color: var(--blue) !important;
+	box-shadow: inset 0 0 0 1px var(--blue) !important;   /* the second pixel inside, so a section's edge never clips it */
+}
+.x-form-invalid .x-form-trigger-wrap-default, .x-form-trigger-wrap-invalid { border-color: var(--red) !important; }
+.x-form-text-wrap-default, .x-form-text-default, .x-form-trigger-default { background-color: transparent !important; }
+.x-form-trigger-default { color: var(--gray-7) !important; }
+.x-form-trigger-wrap-default input[readonly] { caret-color: transparent !important; cursor: pointer !important; }   /* drop-downs */
+
+/* ---- switches: Triton's checkbox box becomes the track, a pseudo-element the knob. The real
+   <input> covers the box, so the drawing lets clicks through; the label makes room (ExtJS
+   measures it) ---------------------------------------------------------------------------------- */
+.x-form-checkbox-default { overflow: visible !important; }
+.x-form-cb-label-after { padding-left: 44px !important; }
+.x-form-checkbox-default:before {
+	content: '' !important;
+	position: absolute !important;
+	left: 0 !important;
+	top: 0 !important;
+	width: 34px !important;
+	height: 18px !important;
+	border-radius: 9px !important;
+	background-color: var(--gray-5) !important;   /* 3.7:1 against white */
+	transition: background-color .15s ease !important;
+	pointer-events: none !important;
+}
+.x-form-cb-wrap-inner:hover .x-form-checkbox-default:before { background-color: var(--gray-6) !important; }
+.x-form-cb-checked .x-form-checkbox-default:before { background-color: var(--blue) !important; }
+.x-form-cb-checked .x-form-cb-wrap-inner:hover .x-form-checkbox-default:before { background-color: var(--blue-hover) !important; }
+.x-form-checkbox-default:has(> .x-form-cb-input:focus-visible):before { outline: 2px solid var(--blue) !important; outline-offset: 2px !important; }   /* keyboard focus only */
+.x-form-checkbox-default:after {
+	content: '' !important;
+	position: absolute !important;
+	left: 2px !important;
+	top: 2px !important;
+	width: 14px !important;
+	height: 14px !important;
+	border-radius: 50% !important;
+	background-color: var(--white) !important;
+	box-shadow: 0 1px 2px rgba(26, 28, 31, .3) !important;
+	transition: left .18s var(--ease-move) !important;
+	pointer-events: none !important;
+}
+.x-form-cb-checked .x-form-checkbox-default:after { left: 18px !important; }
+
+/* ---- buttons: Synology Blue for Execute, white for Tools -------------------------------------- */
+.x-toolbar-footer {
+	padding-top: 18px !important;             /* equal room above and below the buttons */
+	padding-bottom: 8px !important;
+	background-color: transparent !important;
+	box-shadow: inset 0 1px 0 var(--gray-3), 0 -6px 12px -6px rgba(26, 28, 31, .14) !important;   /* the settings scroll under it */
+}
+.x-btn {
+	border-radius: var(--radius) !important;
+	transition: background-color var(--ease), border-color var(--ease), box-shadow var(--ease) !important;
+}
+.x-btn-default-small { background-color: var(--blue) !important; background-image: none !important; border-color: var(--blue) !important; }
+.x-btn-default-small .x-btn-inner,
+.x-btn-default-small [class*='x-btn-arrow']:after,
+.x-btn-default-small .x-btn-wrap:after { color: var(--white) !important; }
+.x-btn-default-small.x-btn-over { background-color: var(--blue-hover) !important; border-color: var(--blue-hover) !important; }
+.x-btn-default-small.x-btn-pressed, .x-btn-default-small.x-btn-menu-active { background-color: var(--blue-pressed) !important; border-color: var(--blue-pressed) !important; }
+.x-btn:has(.configure-btn) { background-color: var(--white) !important; border-color: var(--gray-3) !important; box-shadow: none !important; }
+.x-btn:has(.configure-btn) .x-btn-inner,
+.x-btn:has(.configure-btn) [class*='x-btn-arrow']:after,
+.x-btn:has(.configure-btn) .x-btn-wrap:after { color: var(--gray-10) !important; }
+.x-btn-over:has(.configure-btn) { background-color: var(--gray-0) !important; border-color: var(--gray-3) !important; }
+.x-btn-pressed:has(.configure-btn), .x-btn-menu-active:has(.configure-btn) { background-color: var(--gray-1) !important; border-color: var(--gray-3) !important; }
+.x-btn:focus-visible { outline: 2px solid var(--blue) !important; outline-offset: 1px !important; }
+
+/* ---- splitter: a line with a small grip ------------------------------------------------------- */
+.x-splitter { overflow: hidden !important; }  /* Triton scrolls it: the collapse tab's 13px arrow overflows the 10px bar */
+.x-splitter-default { background-color: transparent !important; }
+.x-splitter-horizontal.x-splitter-default { box-shadow: inset 0 -1px 0 var(--gray-3) !important; }
+.x-collapse-el { background-color: transparent !important; box-shadow: none !important; }
+.x-collapse-el.x-layout-split-bottom::before, .x-collapse-el.x-layout-split-top::before {
+	content: '' !important;
+	position: absolute !important;
+	left: 50% !important;
+	top: 3px !important;
+	width: 36px !important;
+	height: 4px !important;
+	margin-left: -18px !important;
+	border-radius: 2px !important;
+	background-color: var(--gray-3) !important;
+	transition: background-color var(--ease) !important;
+}
+.x-splitter:hover .x-collapse-el::before { background-color: var(--gray-5) !important; }
+
+/* ---- task list ------------------------------------------------------------------------------- */
+.x-grid > .x-panel-header-default, .x-region-collapsed-placeholder {   /* the Tasks strip, open and collapsed */
+	background-color: var(--white) !important;
+	border-color: var(--white) !important;
+	box-shadow: inset -1px 0 0 var(--blue-line) !important;
+}
+.x-grid > .x-panel-header-default .x-title-text, .x-region-collapsed-placeholder .x-title-text { color: var(--gray-8) !important; }
+.x-grid > .x-panel-header-default .x-tool-tool-el, .x-region-collapsed-placeholder .x-tool-tool-el { color: var(--gray-8) !important; transition: color var(--ease) !important; }
+.x-grid > .x-panel-header-default .x-tool-over .x-tool-tool-el, .x-region-collapsed-placeholder .x-tool-over .x-tool-tool-el { color: var(--blue) !important; }
+
+.x-grid-header-ct, .x-column-header { background-color: var(--white) !important; border-color: var(--divider) !important; box-shadow: inset 0 -1px 0 var(--divider) !important; }
+.x-column-header-over { background-color: color-mix(in srgb, var(--gray-10) 5%, var(--white)) !important; }
+.x-column-header-text { color: var(--gray-7) !important; font-weight: 600 !important; }
+.x-grid-body, .x-grid-view { background-color: var(--white) !important; border-color: var(--divider) !important; }
+.x-grid .x-grid-body { border-top-color: transparent !important; }                    /* the header's line is enough */
+.x-grid-item, .x-grid-item-alt { background-color: transparent !important; border-color: var(--divider) !important; transition: background-color var(--ease) !important; }
+.x-grid-view .x-grid-item:first-child { border-top-color: transparent !important; }
+.x-grid-item-over { background-color: color-mix(in srgb, var(--gray-10) 5%, var(--white)) !important; }
+.x-grid-item-selected { background-color: var(--blue-tint) !important; }
+.x-grid-item-focused .x-grid-cell-inner:before { border-color: color-mix(in srgb, var(--blue) 55%, transparent) !important; border-radius: var(--radius) !important; }   /* keyboard focus */
+.x-grid-item-selected .x-grid-cell-inner:before { border-color: transparent !important; }
+.x-grid-cell-inner span[style*='gray'] { color: var(--gray-6) !important; }   /* the date */
+.x-grid-item-selected .x-grid-cell-inner span[style*='gray'] { color: var(--gray-7) !important; }
+
+/* a running task: a progress sweep along the bottom of its row */
+@keyframes fb-running { from { background-position: 100% 0; } to { background-position: 0 0; } }
+.x-grid-item:has(.cancel-col) { position: relative !important; }
+.x-grid-item:has(.cancel-col)::after {
+	content: '' !important;
+	position: absolute !important;
+	left: 0 !important;
+	right: 0 !important;
+	bottom: 0 !important;
+	height: 2px !important;
+	background-image: linear-gradient(90deg, transparent 0 35%, var(--blue) 50%, transparent 65% 100%) !important;
+	background-size: 300% 100% !important;
+	animation: fb-running 1.6s var(--ease-move) infinite !important;
+	pointer-events: none !important;
+}
+
+/* ---- console: black from the separator down and from the task list to the window's edges ----- */
+.x-panel-body-default[class*='-outer-border-']:has(textarea.logcatviewer) { background-color: var(--console) !important; border-color: transparent !important; }
+.x-form-trigger-wrap-default:has(textarea.logcatviewer) {
+	background-color: transparent !important;
+	border-color: transparent !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	position: relative !important;            /* static before: only an anchor for the black layer */
+	z-index: 0 !important;
+	overflow: visible !important;             /* so the layer covers the wrapper's 1px border too */
+}
+.x-form-trigger-wrap-default:has(textarea.logcatviewer)::before {
+	content: '' !important;
+	position: absolute !important;
+	inset: -1px 0 0 -1px !important;
+	z-index: -1 !important;
+	background-color: var(--console) !important;
+	pointer-events: none !important;
+}
+textarea.logcatviewer {
+	background-color: transparent !important;
+	color: var(--console-text) !important;
+	font-family: var(--font-mono) !important;
+	font-size: 12px !important;
+	line-height: 1.55 !important;
+	padding: 8px 10px 4px 14px !important;    /* border-box: the size stays */
+	color-scheme: dark !important;
+	scrollbar-color: #5a5a5a transparent !important;
+}
+textarea.logcatviewer::selection { background-color: var(--blue-hover); color: var(--white); }
+textarea.environment, textarea.license { font-family: var(--font-mono) !important; }
+span.crontab code {
+	font-family: var(--font-mono) !important;
+	background-color: var(--white) !important;
+	color: var(--gray-10) !important;
+	border-radius: var(--radius) !important;
+	box-shadow: inset 0 0 0 1px var(--gray-3) !important;
+	padding: 1px 5px !important;
+}
+
+/* ---- menus and drop-down lists ------------------------------------------------------------------ */
+.x-menu-default, .x-boundlist-default {
+	background-color: var(--white) !important;
+	border-color: var(--gray-2) !important;
+	border-radius: var(--radius-card) !important;
+	box-shadow: 0 6px 20px rgba(26, 28, 31, .14), 0 0 0 1px rgba(26, 28, 31, .06) !important;
+	overflow: hidden !important;
+}
+.x-menu-body-default, .x-boundlist-list-ct { background-color: transparent !important; }
+.x-menu-item-separator, .x-menu-item-separator-default { border-color: var(--gray-2) !important; }
+.x-boundlist-item { position: relative !important; padding-top: 3px !important; padding-bottom: 3px !important; }
+
+/* rounded highlight inset from the edges, behind the item's text (each item is its own stacking context) */
+.x-menu-item, .x-boundlist-item { z-index: 0 !important; }
+.x-menu-item, .x-menu-item-active, .x-boundlist-item, .x-boundlist-item-over, .x-boundlist-selected {
+	background-color: transparent !important;
+	border-color: transparent !important;
+}
+.x-menu-item::before, .x-boundlist-item::before {
+	content: '' !important;
+	position: absolute !important;
+	inset: 2px 4px !important;
+	z-index: -1 !important;
+	border-radius: var(--radius) !important;
+	background-color: transparent !important;
+	transition: background-color var(--ease) !important;
+	pointer-events: none !important;
+}
+.x-menu-item-active::before, .x-boundlist-item-over::before { background-color: var(--gray-1) !important; }
+.x-boundlist-selected::before { background-color: var(--blue-tint) !important; }
+
+/* lists unfold from their field, menus upwards from the toolbar. The clip ends outside the box so
+   the shadow is never cut off. Only opacity and clip-path: ExtJS positions flyouts by measuring them */
+@keyframes fb-unfold-down {
+	0%   { opacity: 0; clip-path: inset(0 0 100% 0); }
+	60%  { opacity: 1; }
+	100% { opacity: 1; clip-path: inset(-48px); }
+}
+@keyframes fb-unfold-up {
+	0%   { opacity: 0; clip-path: inset(100% 0 0 0); }
+	60%  { opacity: 1; }
+	100% { opacity: 1; clip-path: inset(-48px); }
+}
+.x-boundlist { animation: fb-unfold-down .25s var(--ease-out); }
+.x-boundlist.x-boundlist-above { animation-name: fb-unfold-up; }
+.x-menu:not([style*='visibility: hidden']) { animation: fb-unfold-up .25s var(--ease-out); }   /* menus are hidden with an inline visibility */
+
+/* ---- dialogs and tooltips ------------------------------------------------------------------------ */
+.x-css-shadow { display: none !important; }
+.x-window-default {
+	background-color: var(--white) !important;
+	border-color: var(--gray-2) !important;
+	border-radius: var(--radius-card) !important;
+	box-shadow: 0 24px 56px rgba(26, 28, 31, .2), 0 0 0 1px rgba(26, 28, 31, .06) !important;
+	overflow: hidden !important;
+}
+.x-window-header-default { background-color: transparent !important; border-color: transparent !important; }
+.x-window-header-default .x-tool-tool-el { color: var(--gray-7) !important; }
+.x-window-header-default .x-tool-over .x-tool-tool-el { color: var(--gray-10) !important; }
+.x-window-body-default { background-color: transparent !important; border-color: transparent !important; color: var(--gray-10) !important; }
+.x-window-default .x-toolbar-footer { background-color: var(--gray-0) !important; box-shadow: inset 0 1px 0 var(--gray-2) !important; }
+.x-message-box-info, .x-message-box-question { color: var(--blue) !important; }
+.x-window-body a, .x-message-box a { color: var(--blue) !important; }
+body > .x-mask {
+	background-color: rgba(26, 28, 31, .32) !important;
+	-webkit-backdrop-filter: blur(2px) !important;
+	backdrop-filter: blur(2px) !important;
+}
+.x-tip-default { background-color: var(--white) !important; border-color: var(--gray-2) !important; border-radius: var(--radius) !important; }
+.x-tip-body-default { color: var(--gray-10) !important; }
+
+@keyframes fb-dialog-in {
+	0%   { opacity: 0; clip-path: inset(8% 6% round var(--radius-card)); }
+	100% { opacity: 1; clip-path: inset(-128px round var(--radius-card)); }
+}
+@keyframes fb-fade-in { from { opacity: 0; } }
+.x-window:not(.x-hidden-offsets) { animation: fb-dialog-in .25s var(--ease-out); }
+body > .x-mask { animation: fb-fade-in .25s ease-out; }
+
+/* ---- opening a section: the line draws across, the rows wipe in ------------------------------------ */
+@keyframes fb-wipe-in {
+	from { opacity: 0; clip-path: inset(0 0 100% 0); }
+	to   { opacity: 1; clip-path: inset(0); }
+}
+@keyframes fb-draw-across { from { transform: scaleX(0); } }
+.x-fieldset:not(.x-fieldset-collapsed) > .x-fieldset-body { animation: fb-wipe-in .35s var(--ease-out); }
+.x-fieldset.x-fieldset-default:not(.x-fieldset-collapsed)::after { animation: fb-draw-across .35s var(--ease-out); }
+
+/* ---- reduced motion: keep every state change, drop the movement ------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after {
+		animation-duration: 1ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 1ms !important;
+	}
+	.x-grid-item:has(.cancel-col)::after { animation: none !important; background-image: none !important; background-color: var(--blue) !important; opacity: .6 !important; }
 }
