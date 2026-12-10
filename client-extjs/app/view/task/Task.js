@@ -127,8 +127,10 @@ Ext.define('FileBot.view.task.Task', {
                 store: {
                     type: 'rename-actions'
                 },
+                forceSelection: false,
                 editable: true,
-                minWidth: 280
+                allowBlank: true,
+                minWidth: 340
             }, {
                 xtype: 'combobox',
                 name: 'output',
@@ -247,8 +249,10 @@ Ext.define('FileBot.view.task.Task', {
                 store: {
                     type: 'conflict-actions'
                 },
+                forceSelection: false,
                 editable: true,
-                minWidth: 340
+                allowBlank: true,
+                minWidth: 360
             }, {
                 xtype: 'combobox',
                 name: 'archives',
@@ -261,7 +265,7 @@ Ext.define('FileBot.view.task.Task', {
                     type: 'archive-options'
                 },
                 editable: false,
-                minWidth: 340
+                minWidth: 360
             }, {
                 xtype: 'checkboxfield',
                 name: 'music',
