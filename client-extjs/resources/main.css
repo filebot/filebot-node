@@ -372,6 +372,8 @@ body, .x-body, .x-viewport:not(:root), .x-border-layout-ct:not(:root) { backgrou
 .x-btn-over:has(.configure-btn) { background-color: var(--gray-0) !important; border-color: var(--gray-3) !important; }
 .x-btn-pressed:has(.configure-btn), .x-btn-menu-active:has(.configure-btn) { background-color: var(--gray-1) !important; border-color: var(--gray-3) !important; }
 .x-btn:focus-visible { outline: 2px solid var(--blue) !important; outline-offset: 1px !important; }
+.x-toolbar-footer .x-btn-default-small { padding: 9px 12px !important; }   /* Tools and Execute a little larger: 36px tall (ExtJS measures them) */
+.x-toolbar-footer .x-btn-default-small .x-btn-inner { font-size: 13px !important; }
 
 /* ---- splitter: a line with a small grip ------------------------------------------------------- */
 .x-splitter { overflow: hidden !important; }  /* Triton scrolls it: the collapse tab's 13px arrow overflows the 10px bar */
