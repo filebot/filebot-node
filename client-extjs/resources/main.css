@@ -481,6 +481,7 @@ span.crontab code {
 	overflow: hidden !important;
 }
 .x-menu-body-default, .x-boundlist-list-ct { background-color: transparent !important; }
+.x-menu-body-default { padding: 6px !important; }   /* room around the items on every side (ExtJS measures it) */
 .x-menu-item-separator, .x-menu-item-separator-default { border-color: var(--gray-2) !important; }
 .x-boundlist-item { position: relative !important; padding-top: 3px !important; padding-bottom: 3px !important; }
 
@@ -500,6 +501,7 @@ span.crontab code {
 	transition: background-color var(--ease) !important;
 	pointer-events: none !important;
 }
+.x-menu-item::before { inset: 1px 0 !important; }   /* the menu's padding sets the gap to its edges */
 .x-menu-item-active::before, .x-boundlist-item-over::before { background-color: var(--gray-1) !important; }
 .x-boundlist-selected::before { background-color: var(--blue-tint) !important; }
 
