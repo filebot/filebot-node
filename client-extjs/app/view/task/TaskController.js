@@ -129,7 +129,7 @@ Ext.define('FileBot.view.task.TaskController', {
                 }, {
                     xtype: 'textareafield',
                     width: 540,
-                    height: 360,
+                    height: 420,
                     id: 'licenseTextArea',
                     name: 'license',
                     fieldCls: 'license',
