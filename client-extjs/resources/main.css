@@ -205,7 +205,9 @@ span.crontab code {
 }
 
 /* ---- page and text ----------------------------------------------------------------------- */
-:root, :root.x-viewport { background-color: var(--gray-1) !important; }
+:root, :root.x-viewport {   /* picks up where the DSM title bar's gradient ends (white), then settles into the page grey */
+	background: linear-gradient(var(--white), var(--gray-0) 220px) no-repeat var(--gray-0) !important;
+}
 body, .x-body, .x-viewport:not(:root), .x-border-layout-ct:not(:root) { background-color: transparent !important; }
 .x-body { color: var(--gray-10) !important; }
 ::selection { background-color: var(--blue); color: var(--white); }
