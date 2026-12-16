@@ -240,6 +240,7 @@ body, .x-body, .x-viewport:not(:root), .x-border-layout-ct:not(:root) { backgrou
 	z-index: 0 !important;                    /* own stacking context: the card stays behind the rows */
 }
 .x-fieldset.x-fieldset-default:not(.x-fieldset-collapsed) { padding-top: 10px !important; }
+.x-fieldset.x-fieldset-default.x-fieldset-collapsed { padding-top: 0 !important; padding-bottom: 0 !important; }   /* the card is just the header row */
 .x-fieldset.x-fieldset-default::before {     /* the card */
 	content: '' !important;
 	position: absolute !important;
@@ -483,7 +484,7 @@ span.crontab code {
 	overflow: hidden !important;
 }
 .x-menu-body-default, .x-boundlist-list-ct { background-color: transparent !important; }
-.x-menu-body-default { padding: 6px !important; }   /* room around the items on every side (ExtJS measures it) */
+.x-menu-body-default { padding: 4px !important; }   /* room around the items on every side (ExtJS measures it) */
 .x-menu-item-separator, .x-menu-item-separator-default { border-color: var(--gray-2) !important; }
 .x-boundlist-item { position: relative !important; padding-top: 3px !important; padding-bottom: 3px !important; }
 
@@ -504,8 +505,15 @@ span.crontab code {
 	pointer-events: none !important;
 }
 .x-menu-item::before { inset: 1px 0 !important; }   /* the menu's padding sets the gap to its edges */
+.x-menu-item-text-default { padding-top: 3px !important; padding-bottom: 2px !important; margin-right: 14px !important; }   /* 36px rows */
+.x-menu-item-text-default.x-menu-item-indent, .x-menu-item-text-default.x-menu-item-indent-no-separator { margin-left: 42px !important; }
+.x-menu-item-icon-default { left: 8px !important; top: 6px !important; }   /* breathing room inside the highlight */
+.x-menu-item-icon-default.x-menu-item-icon-right { left: auto !important; right: 8px !important; }
 .x-menu-item-active::before, .x-boundlist-item-over::before { background-color: var(--gray-1) !important; }
 .x-boundlist-selected::before { background-color: var(--blue-tint) !important; }
+.x-menu-item-active .x-menu-item-text, .x-menu-item-focus .x-menu-item-text { font-weight: 300 !important; }   /* no weight change on highlight */
+.x-menu-item-active .x-menu-item-icon-default, .x-menu-item-focus .x-menu-item-icon-default,
+.x-menu-item-active .x-menu-item-arrow-default, .x-menu-item-focus .x-menu-item-arrow-default { color: #919191 !important; }
 
 /* lists unfold from their field, menus upwards from the toolbar. The clip ends outside the box so
    the shadow is never cut off. Only opacity and clip-path: ExtJS positions flyouts by measuring them */
