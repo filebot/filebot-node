@@ -303,7 +303,7 @@ body, .x-body, .x-viewport:not(:root), .x-border-layout-ct:not(:root) { backgrou
 	overflow: hidden !important;
 	transition: background-color var(--ease), box-shadow var(--ease), border-color var(--ease) !important;
 }
-.x-form-trigger-wrap-default:not(.x-form-trigger-wrap-invalid):not(:has(textarea.logcatviewer)):hover { border-color: var(--gray-4) !important; }
+.x-form-trigger-wrap-default:not(.x-form-trigger-wrap-invalid):not(.x-form-trigger-wrap-focus):not(:has(textarea.logcatviewer)):hover { border-color: var(--gray-4) !important; }
 .x-form-trigger-wrap-focus:not(:has(textarea.logcatviewer)) {
 	border-color: var(--blue) !important;
 	box-shadow: inset 0 0 0 1px var(--blue) !important;   /* the second pixel inside, so a section's edge never clips it */
