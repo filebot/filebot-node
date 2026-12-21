@@ -2,7 +2,7 @@
     "packages": [
         {
             "package": "filebot-node",
-            "version": "0.4.8.1",
+            "version": "0.5.0",
             "dname": "FileBot Node",
             "desc": "FileBot Node allows you to execute and schedule filebot calls via Synology DSM. FileBot Node requires Node.js and FileBot.",
             "maintainer": "FileBot",
@@ -19,11 +19,11 @@
             "snapshot": [
                 "https://www.filebot.net/syno/filebot-node-snapshot.png"
             ],
-            "link": "https://github.com/filebot/filebot-node/releases/download/0.4.8.1/filebot-node_0.4.8.1-dsm6.spk",
-            "download_count": "83177",
-            "md5": "0e4cf1e874ea1cab0bc558a343db9d1f",
-            "sha256": "faadc6964a327fafe14e54f5d85d6eff3011b2cd61d97845aaa0c5407ceb54fc",
-            "size": 665600
+            "link": "https://github.com/filebot/filebot-node/releases/download/0.5.0/filebot-node_0.5.0-dsm6.spk",
+            "download_count": "88833",
+            "md5": "bf6a38a05c2ac4703f8e83c44ea0fa28",
+            "sha256": "74646fd64ff0c0cd8196e2811b5e97e9303c6d1c096d065a6915cce9506ff7c2",
+            "size": 1484800
         }
     ]
 }
