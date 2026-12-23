@@ -26,4 +26,4 @@ A Docker image is available [here](https://hub.docker.com/r/rednoah/filebot/).
 * System authentication is implemented for Synology DSM and QNAP NAS
 
 ## Discussion
-Please visit the [FileBot Forums](https://www.filebot.net/forums/viewforum.php?f=13) if you need help with setting things up.
+Please visit the [FileBot Forums](https://forum.filebot.net/viewforum.php?f=13) if you need help with setting things up.
