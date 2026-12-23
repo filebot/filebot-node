@@ -8,7 +8,7 @@ FileBot Node is a server-side Node.js application that allows you to make `fileb
 ![FileBot Node](http://i.imgur.com/HkQkh2h.png)
 
 ## User Manual
-FileBot Node is available as Synology package via the [FileBot Package Source](https://forum.filebot.net/viewtopic.php?t=1802) and as generic Linux package for all other devices. Please refer to the [How To](https://forum.filebot.net/viewtopic.php?t=2733) manual if you need help getting started.
+**FileBot Node** is available as Synology package via the [FileBot Package Source](https://forum.filebot.net/viewtopic.php?t=1802) and as generic Linux package for all other devices. Please refer to the [Unattended Automation with FileBot Node](https://forum.filebot.net/viewtopic.php?t=2733) and [FileBot Node Reference Manual](https://www.filebot.net/node.html) if you need help getting started. *FileBot Node* also allows for [Remote Command Execution](https://www.filebot.net/node.html#curl) so you can execute arbitrary `filebot` commands via `curl` from another machine or docker container.
 
 ## Installation
 Add the following __Package Source__ to Synology DSM ► Package Center ► Settings ► Package Sources:
