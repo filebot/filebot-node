@@ -5,6 +5,7 @@ PROXY_FILE="$(basename "$SCRIPT_NAME" '.cgi')"
 
 exec -c -a 'proxy_pass.cgi' \
   curl \
+  --globoff \
   --include \
   --silent \
   --no-buffer \
@@ -12,5 +13,5 @@ exec -c -a 'proxy_pass.cgi' \
   --header "X-FileBot-Node-Client: $HTTP_X_FILEBOT_NODE_CLIENT" \
   --header "X-Syno-Token: $HTTP_X_SYNO_TOKEN" \
   --header "X-Real-IP: $REMOTE_ADDR" \
-  --cookie "$HTTP_COOKIE" \
+  --header "Cookie: $HTTP_COOKIE" \
   "$PROXY_PASS/$PROXY_FILE?$QUERY_STRING"
