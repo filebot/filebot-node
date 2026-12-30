@@ -27,7 +27,7 @@ const FILEBOT_CMD_GID = parseInt(process.env['FILEBOT_CMD_GID'], 10)
 const PUBLIC_HTML = CLIENT ? '/' : ''
 const ROUTES = new RegExp('^/[a-z]+$')
 const ASCII_ALNUM = new RegExp('^[a-zA-Z0-9]+$')
-const TASK_ID = new RegExp('^[0-9a-f]{32}$')
+const TASK_ID = new RegExp('^[0-9a-f]{16}$')
 
 const MIME_TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.gif': 'image/gif', '.svg': 'image/svg+xml', '.json': 'application/json', '.log': 'text/plain; charset=utf-8', '.woff': 'font/woff', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.eot': 'application/vnd.ms-fontobject' }
 const SYSTEM_FILES = /^([.@#].+|boot|srv|bin|initrd|opt|sbin|var|dev|lib|lib32|lib64|config|proc|sys|var.defaults|etc|lost.found|root|tmp|etc.defaults|mnt|run|usr|home|homes|external|rpc|.+[.]backupbundle|NetBackup|\w+_tmp|tmp_\w+|new_\w+|CACHEDEV\w+_DATA|HD\w+_DATA|System.Volume.Information|mysql|samba_third_party|tmpRoot)$/
@@ -570,7 +570,7 @@ function handleRequest(request, response) {
 
     const options = querystring.parse(requestParameters.query)
 
-    // prepared tasks do not require authentication because the Task ID itself is a unique 32 character password
+    // prepared tasks do not require authentication because the Task ID itself is a unique 16 character password
     if ('/task' == requestPath) {
         if (TASK_ID.test(options.id) && fs.existsSync(getArgumentsFile(options.id))) {
             return task(request, response, options.id)
@@ -927,7 +927,7 @@ function schedule(options) {
 
 
 function prepareScheduledTask(options) {
-    const id = crypto.randomBytes(16).toString('hex')
+    const id = crypto.randomBytes(8).toString('hex')
     const logFile = getLogFile(id)
 
     const command = TASK_CMD + ' ' + id
