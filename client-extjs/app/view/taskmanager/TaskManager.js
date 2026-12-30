@@ -16,13 +16,6 @@ Ext.define('FileBot.view.taskmanager.TaskManager', {
 
     bind: '{tasks}',
 
-    tools: [{
-        type: 'print',
-        callback: function() {
-            FileBot.Node.openEndpoint('output', {})
-        }
-    }],
-
     listeners: {
         select: function(view, record) {
             // broadcast event
@@ -104,7 +97,7 @@ Ext.define('FileBot.view.taskmanager.TaskManager', {
                     FileBot.Node.requestKill({id: rec.get('id')})
                 }
                 else if (val == '1000') {
-                    FileBot.Node.openEndpoint("task", {id: rec.get('id')})
+                    window.open(FileBot.Node.getTaskLink(rec.get('id')), '_blank')
                 }
             }
         }]

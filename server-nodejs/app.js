@@ -9,6 +9,7 @@ const querystring = require('querystring')
 const child_process = require('child_process')
 const fs = require('fs')
 const path = require('path')
+const crypto = require('crypto')
 const shellescape = require('shell-escape')
 const xmlParser = require('fast-xml-parser')
 const httpBasicAuth = require('basic-auth')
@@ -26,6 +27,7 @@ const FILEBOT_CMD_GID = parseInt(process.env['FILEBOT_CMD_GID'], 10)
 const PUBLIC_HTML = CLIENT ? '/' : ''
 const ROUTES = new RegExp('^/[a-z]+$')
 const ASCII_ALNUM = new RegExp('^[a-zA-Z0-9]+$')
+const TASK_ID = new RegExp('^[0-9a-f]{32}$')
 
 const MIME_TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.gif': 'image/gif', '.svg': 'image/svg+xml', '.json': 'application/json', '.log': 'text/plain; charset=utf-8', '.woff': 'font/woff', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.eot': 'application/vnd.ms-fontobject' }
 const SYSTEM_FILES = /^([.@#].+|boot|srv|bin|initrd|opt|sbin|var|dev|lib|lib32|lib64|config|proc|sys|var.defaults|etc|lost.found|root|tmp|etc.defaults|mnt|run|usr|home|homes|external|rpc|.+[.]backupbundle|NetBackup|\w+_tmp|tmp_\w+|new_\w+|CACHEDEV\w+_DATA|HD\w+_DATA|System.Volume.Information|mysql|samba_third_party|tmpRoot)$/
@@ -86,6 +88,10 @@ if (fs.existsSync(TASK_INDEX)) {
 
 function getLogFile(id) {
     return path.join(LOG_FOLDER, id + '.log')
+}
+
+function getArgumentsFile(id) {
+    return path.resolve(TASK_FOLDER, id + '.args')
 }
 
 function getCommand() {
@@ -415,10 +421,6 @@ function task(request, response, id) {
 }
 
 function command(request, response) {
-    if (request.method != 'POST') {
-        return error(response, 'Expected HTTP request method: POST')
-    }
-
     response.setHeader('Cache-Control', 'private, max-age=0, no-cache, must-revalidate')
     response.setHeader('Connection', 'Keep-Alive')
 
@@ -566,8 +568,17 @@ function handleRequest(request, response) {
         return ok(response, status())
     }
 
-    // require user authentication for all handlers below
     const options = querystring.parse(requestParameters.query)
+
+    // prepared tasks do not require authentication because the Task ID itself is a unique 32 character password
+    if ('/task' == requestPath) {
+        if (TASK_ID.test(options.id) && fs.existsSync(getArgumentsFile(options.id))) {
+            return task(request, response, options.id)
+        }
+        return notFound(response)
+    }
+
+    // require user authentication for all handlers below
     const user = auth(request, response, options)
 
     if ('/auth' == requestPath) {
@@ -580,6 +591,19 @@ function handleRequest(request, response) {
 
     // AUTHENTICATION REQUIRED BEYOND THIS POINT
     if (!user) {
+        return unauthorized(response)
+    }
+
+    // REMOTE EXECUTE END POINT (ONLY FOR CURL; NOT ACCESSIBLE TO REQUESTS FROM WEB BROWSERS)
+    if ('/command' == requestPath) {
+        if (request.method == 'POST' && !request.headers['origin']) {
+            return command(request, response)
+        }
+        return error(response, 'BAD REQUEST')
+    }
+
+    // CSRF PROTECTION REQUIRED BEYOND THIS POINT
+    if (!auth_client(request)) {
         return unauthorized(response)
     }
 
@@ -600,12 +624,11 @@ function handleRequest(request, response) {
     }
 
     if ('/output' == requestPath) {
-        const id = options.id
-        if (id == null) {
+        if (options.id == null) {
             return file(request, response, FILEBOT_LOG, MIME_TYPES['.log'], false, true)
         }
-        if (ASCII_ALNUM.test(id)) {
-            return file(request, response, getLogFile(id), MIME_TYPES['.log'], false, false)
+        if (ASCII_ALNUM.test(options.id)) {
+            return file(request, response, getLogFile(options.id), MIME_TYPES['.log'], false, false)
         }
         return notFound(response)
     }
@@ -627,21 +650,8 @@ function handleRequest(request, response) {
         return ok(response, environment(options))
     }
 
-    if ('/task' == requestPath) {
-        const id = options.id
-        if (id && ASCII_ALNUM.test(id)) {
-            return task(request, response, id)
-        }
-        return notFound(response)
-    }
-
     if ('/schedule' == requestPath) {
-        return schedule(request, response, options)
-    }
-
-    // REMOTE EXECUTE END POINT
-    if ('/command' == requestPath) {
-        return command(request, response)
+        return ok(response, schedule(options))
     }
 
     return error(response, 'BAD ROUTE')
@@ -754,24 +764,21 @@ function error(response, exception) {
 
 
 function auth(request, response, options) {
-    if (auth_fetch_site(request)) {
-        switch (AUTH) {
-            case 'SYNO':
-                return auth_syno(request, response, options)
-            case 'QNAP':
-                return auth_qnap(request, response)
-            case 'BASIC':
-                return auth_basic_env(request, response)
-            case 'NONE':
-                return 'NONE'
-        }
+    switch (AUTH) {
+        case 'SYNO':
+            return auth_syno(request, response, options)
+        case 'QNAP':
+            return auth_qnap(request, response)
+        case 'BASIC':
+            return auth_basic_env(request, response)
+        case 'NONE':
+            return 'NONE'
     }
     return null
 }
 
-function auth_fetch_site(request) {
-    const site = request.headers['sec-fetch-site']
-    return site == null || site == '' || site == 'same-origin'
+function auth_client(request) {
+    return request.headers['x-filebot-node-client'] == 'WebUI'
 }
 
 function auth_header(request, options) {
@@ -911,41 +918,16 @@ function auth_qnap(request, response) {
 /* ------------------------------------------ Scheduled Task ------------------------------------------ */
 
 
-function schedule(request, response, options) {
+function schedule(options) {
     const command = prepareScheduledTask(options)
     const id = command.split(/\s/).pop()
 
-    const curl = prepareCurlCommand(request, options)
-
-    const clientSideRequest = { id: id, command: command, curl: curl }
-    return ok(response, clientSideRequest)
-}
-
-
-function prepareCurlCommand(request, options) {
-    switch (AUTH) {
-        case 'SYNO':
-            const syno = auth_header(request, options)
-            if (syno['X-Syno-Token']) {
-                return 'curl --header "X-Syno-Token: '+ syno['X-Syno-Token'] +'" --cookie "' + syno.cookie + '"'    
-            } else {
-                return 'curl --cookie "' + syno.cookie + '"'    
-            }
-        case 'QNAP':
-            const qnap = auth_header(request, options)
-            return 'curl --cookie "' + qnap.cookie + '"'
-        case 'BASIC':
-            const user = httpBasicAuth(request)
-            return 'curl --user "' + user.name + ':' + user.pass + '"'
-        case 'NONE':
-            return 'curl'
-    }
-    return null
+    return { id: id, command: command }
 }
 
 
 function prepareScheduledTask(options) {
-    const id = fs.readdirSync(TASK_FOLDER).length
+    const id = crypto.randomBytes(16).toString('hex')
     const logFile = getLogFile(id)
 
     const command = TASK_CMD + ' ' + id
@@ -956,8 +938,7 @@ function prepareScheduledTask(options) {
     fs.chownSync(logFile, FILEBOT_CMD_UID, FILEBOT_CMD_GID)
     fs.chmodSync(logFile, 0o666)
 
-    const argsFile = path.resolve(TASK_FOLDER, id + '.args')
-    fs.writeFileSync(argsFile, args.join(NEWLINE))
+    fs.writeFileSync(getArgumentsFile(id), args.join(NEWLINE))
 
     // update scheduled tasks index
     fs.appendFileSync(TASK_INDEX, id + NEWLINE)

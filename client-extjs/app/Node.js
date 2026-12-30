@@ -2,6 +2,11 @@ Ext.define('FileBot.Node', {
     singleton: true,
 
     init: function() {
+        // CSRF protection
+        Ext.Ajax.setDefaultHeaders({
+            'X-FileBot-Node-Client': 'WebUI'
+        })
+
         FileBot.getApplication().on('auth', function(options) {
             // init CSRF token for DSM 6.2.4
             if (options.auth == 'SYNO') {
@@ -19,18 +24,8 @@ Ext.define('FileBot.Node', {
         return Ext.manifest.server.endpoint + path
     },
 
-    getPostEndpoint: function(path, parameters) {
-        const query = Ext.Object.toQueryString(parameters)
-        if (query) {
-            return this.getServerEndpoint(path) + '?' + query
-        } else {
-            return this.getServerEndpoint(path)
-        }
-    },
-
-    openEndpoint: function(path, parameters) {
-        const url = new URL(this.getPostEndpoint(path, parameters), window.location)
-        window.open(url.href, '_blank')
+    getTaskLink: function(id) {
+        return new URL(this.getServerEndpoint('task') + '?id=' + id, window.location).href
     },
 
     requestAuth: function() {
@@ -132,8 +127,8 @@ Ext.define('FileBot.Node', {
             const id = request.id
             const command = request.command
 
-            const url = new URL(this.getPostEndpoint("task", {id: id}), window.location).href
-            const curl = request.curl + ' "' + url + '"\n'
+            const url = this.getTaskLink(id)
+            const curl = 'curl "' + url + '"\n'
 
             Ext.create('Ext.window.MessageBox', {
                 // set closeAction to 'destroy' if this instance is not
@@ -141,7 +136,7 @@ Ext.define('FileBot.Node', {
                 closeAction: 'destroy'
             }).show({
                 title: 'Prepared Task',
-                msg: '<span class="crontab"><i>Prepared Task ' + id + '</i> can be called via <nobr><code>' + command + '</code></nobr><br/> or <a href="data:text/plain,' + encodeURIComponent(curl) + '" download="curl.sh">cURL</a>.</span>',
+                msg: '<span class="crontab"><i>Prepared Task ' + id + '</i> can be called via <nobr><code>' + command + '</code></nobr><br/> or <a href="data:text/plain,' + encodeURIComponent(curl) + '" download="curl.sh">cURL</a> or <a href="' + url + '" target="_blank">Link</a>.</span>',
                 buttons: Ext.MessageBox.OK,
                 icon: Ext.MessageBox.INFO
             }).removeCls('x-unselectable') // HACK TO FIX UNSELECTABLE TEXT
@@ -175,12 +170,9 @@ Ext.define('FileBot.Node', {
                 // add CSRF token to all subsequent requests
                 if (token) {
                     Ext.Ajax.setDefaultHeaders({
+                        'X-FileBot-Node-Client': 'WebUI',
                         'X-SYNO-TOKEN': token
                     })
-                    this.getPostEndpoint = function(path, parameters) {
-                        parameters['SynoToken'] = token
-                        return this.getServerEndpoint(path) + '?' + Ext.Object.toQueryString(parameters)
-                    }
                 }
 
                 // run normal init code after login.cgi has been called
