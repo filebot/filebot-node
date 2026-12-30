@@ -220,7 +220,7 @@ Ext.define('FileBot.Node', {
                             closeAction: 'destroy'
                         }).show({
                             title: 'Synology Task Scheduler',
-                            msg: '<i>' + name + '</i> has been added to the Synology Task Scheduler. Please use Control Panel ➔ Task Scheduler to modify or delete this task.',
+                            msg: 'Task has been added to the Synology Task Scheduler. Please use Control Panel ➔ Task Scheduler to modify or delete this task.',
                             buttons: Ext.MessageBox.OK,
                             icon: Ext.MessageBox.INFO
                         })
