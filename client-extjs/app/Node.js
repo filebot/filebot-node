@@ -124,10 +124,7 @@ Ext.define('FileBot.Node', {
 
         // tell user to call scheduled tasks via curl
         FileBot.getApplication().on('schedule', function(request) {
-            const id = request.id
-            const command = request.command
-
-            const url = this.getTaskLink(id)
+            const url = this.getTaskLink(request.id)
             const curl = 'curl "' + url + '"\n'
 
             Ext.create('Ext.window.MessageBox', {
@@ -136,7 +133,7 @@ Ext.define('FileBot.Node', {
                 closeAction: 'destroy'
             }).show({
                 title: 'Prepared Task',
-                msg: '<span class="crontab">Task can be called via <nobr><code>' + command + '</code></nobr><br/> or <a href="data:text/plain,' + encodeURIComponent(curl) + '" download="curl.sh">cURL</a> or <a href="' + url + '" target="_blank">Link</a>.</span>',
+                msg: '<span class="crontab">Task can be called via <nobr><code>' + request.command + '</code></nobr><br/> or <a href="data:text/plain,' + encodeURIComponent(curl) + '" download="curl.sh">cURL</a> or <a href="' + url + '" target="_blank">Link</a>.</span>',
                 buttons: Ext.MessageBox.OK,
                 icon: Ext.MessageBox.INFO
             }).removeCls('x-unselectable') // HACK TO FIX UNSELECTABLE TEXT
@@ -191,20 +188,17 @@ Ext.define('FileBot.Node', {
 
         // Task Scheduler Web API doesn't accept requests from localhost so we have to do it from the browser
         FileBot.getApplication().on('schedule', function(request) {
-            const name = 'FileBot Task ' + request.id
-            const command = request.command
-
             // Syno Web API rejects requests from localhost, so we have to send the request from the client
             Ext.Ajax.request({
                 method: 'POST',
                 url: '/webapi/_______________________________________________________entry.cgi',
                 params: {
-                    name: JSON.stringify(name),
+                    name: JSON.stringify('FileBot Task'),
                     real_owner: JSON.stringify('admin'),
                     owner: JSON.stringify('admin'),
                     enable: true,
                     schedule: JSON.stringify({"date_type":0,"week_day":"0,1,2,3,4,5,6","hour":4,"minute":0,"repeat_hour":0,"repeat_min":0,"last_work_hour":0,"repeat_min_store_config":[1,5,10,15,20,30],"repeat_hour_store_config":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23]}),
-                    extra: JSON.stringify({"notify_enable":false,"script":command,"notify_mail":"","notify_if_error":false}),
+                    extra: JSON.stringify({"notify_enable":false,"script":request.command,"notify_mail":"","notify_if_error":false}),
                     type: JSON.stringify('script'),
                     api: 'SYNO.Core.TaskScheduler',
                     method: 'create',
